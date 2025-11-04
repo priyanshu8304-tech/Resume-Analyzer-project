@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container" id="container">
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo">RA</div>
+                <div>
+                    <h1>Resume Analyzer</h1>
+                    <p>Upload PDF resumes to extract key information automatically</p>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon" id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="upload-section">
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-zone-content">
+                    <div class="upload-icon">📄</div>
+                    <h3>Drag & Drop PDF Resume Here</h3>
+                    <p>or <span class="browse-link" id="browseLink">browse files</span></p>
+                    <div class="file-requirements">
+                        <small>📋 Requirements: PDF files only • Max 10MB per file • Up to 20 files</small>
+                    </div>
+                    <input type="file" id="fileInput" accept=".pdf" multiple style="display: none;">
+                </div>
+            </div>
+        </div>
+
+        <div class="analytics-dashboard" id="analyticsDashboard" style="display: none;">
+            <div class="dashboard-header">
+                <h2>📊 Analytics Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalResumes">0</div>
+                        <div class="stat-label">Total Resumes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="avgScore">0</div>
+                        <div class="stat-label">Avg Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="topSkill">-</div>
+                        <div class="stat-label">Top Skill</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Skill Distribution</h3>
+                    <canvas id="skillsChart" width="400" height="200"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Resume Scores</h3>
+                    <canvas id="scoresChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <h2>📋 Extracted Information</h2>
+                <div class="export-buttons">
+                    <button class="export-btn primary" id="exportJSON">Export JSON</button>
+                    <button class="export-btn secondary" id="exportCSV">Export CSV</button>
+                    <button class="export-btn secondary" id="exportExcel">Export Excel</button>
+                    <button class="export-btn secondary" id="exportPDF">Export PDF Report</button>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table class="results-table" id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>📄 Filename</th>
+                            <th>👤 Name</th>
+                            <th>📧 Email</th>
+                            <th>📞 Phone</th>
+                            <th>🎯 Skills</th>
+                            <th>⭐ Score</th>
+                            <th>💡 Insights</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-header">
+                <h3>Processing Resumes</h3>
+                <span id="progressText">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <div class="progress-text" id="progressStatus">Starting...</div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing resume...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
